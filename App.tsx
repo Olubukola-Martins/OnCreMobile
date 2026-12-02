@@ -1,11 +1,13 @@
 /**
- * OnCre Mobile — app root.
- * Providers: SafeArea → React Query → Theme → Navigation.
- *
+ 
  * @format
  */
 import React from 'react';
-import { DefaultTheme, NavigationContainer, type Theme as NavTheme } from '@react-navigation/native';
+import {
+  DefaultTheme,
+  NavigationContainer,
+  type Theme as NavTheme,
+} from '@react-navigation/native';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
