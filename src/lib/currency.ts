@@ -1,6 +1,6 @@
 /** Naira formatting. Money is held in kobo (integer) to avoid float drift. */
 
-const NAIRA = '₦'; // ₦
+export const NAIRA = '₦'; // ₦
 
 export type MoneyParts = {
   symbol: string;
@@ -29,4 +29,27 @@ export function formatNaira(kobo: number): string {
 export function formatNairaShort(kobo: number): string {
   const naira = Math.round(kobo / 100);
   return `${NAIRA}${naira.toLocaleString('en-NG')}`;
+}
+
+/** Typographic minus — lines up with "+" in amount columns. */
+export const MINUS = '−';
+
+/** Always-signed compact form, e.g. "+₦15,000" / "−₦1,500" (zero has no sign). */
+export function formatNairaSigned(kobo: number): string {
+  const sign = kobo > 0 ? '+' : kobo < 0 ? MINUS : '';
+  return `${sign}${formatNairaShort(Math.abs(kobo))}`;
+}
+
+/** Placeholder for a hidden amount (balance hidden on this device). */
+export const MASKED_AMOUNT = '••••';
+
+/** Whole-naira digits typed by the user ("20000") → kobo. Empty → 0. */
+export function nairaDigitsToKobo(digits: string): number {
+  const naira = Number(digits.replace(/\D/g, '') || '0');
+  return naira * 100;
+}
+
+/** Kobo → whole-naira digits for an input ("20000"). Zero → "". */
+export function koboToNairaDigits(kobo: number): string {
+  return kobo > 0 ? String(Math.floor(kobo / 100)) : '';
 }

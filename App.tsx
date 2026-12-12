@@ -14,6 +14,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ThemeProvider, useTheme } from '@/theme';
 import { queryClient } from '@/lib/queryClient';
 import { RootNavigator } from '@/navigation/RootNavigator';
+import { ToastHost } from '@/components/Toast';
 
 /** Bridge our theme's canvas colour into React Navigation (avoids white flashes). */
 function NavThemeContainer({ children }: { children: React.ReactNode }) {
@@ -40,6 +41,7 @@ export default function App() {
           <NavThemeContainer>
             <RootNavigator />
           </NavThemeContainer>
+          <ToastHost />
         </ThemeProvider>
       </QueryClientProvider>
     </SafeAreaProvider>
