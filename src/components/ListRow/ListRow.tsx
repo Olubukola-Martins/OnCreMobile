@@ -14,6 +14,8 @@ import { Text } from '@/components/Text';
 export type ListRowProps = {
   title: string;
   description?: string;
+  /** Override the description colour (e.g. a status hint). */
+  descriptionColor?: string;
   /** Convenience leading: an icon inside a subtle rounded tile. */
   leadingIcon?: IconName;
   /** Full control of the leading slot (e.g. an <Avatar>). Wins over leadingIcon. */
@@ -51,6 +53,7 @@ export function IconTile({ name, size = 40 }: { name: IconName; size?: number })
 export function ListRow({
   title,
   description,
+  descriptionColor,
   leadingIcon,
   leading,
   trailingText,
@@ -98,7 +101,12 @@ export function ListRow({
           {title}
         </Text>
         {description ? (
-          <Text variant="body" color="secondary" numberOfLines={1}>
+          <Text
+            variant="body"
+            color="secondary"
+            numberOfLines={1}
+            style={descriptionColor ? { color: descriptionColor } : undefined}
+          >
             {description}
           </Text>
         ) : null}

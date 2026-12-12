@@ -7,7 +7,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { fontFamily, useTheme } from '@/theme';
+import { fontFamily, inputTypography, useTheme } from '@/theme';
 import { FieldShell } from './FieldShell';
 
 export type TextFieldProps = Omit<TextInputProps, 'style'> & {
@@ -37,7 +37,7 @@ export const TextField = forwardRef<React.ComponentRef<typeof TextInput>, TextFi
   },
   ref,
 ) {
-  const { colors, typography } = useTheme();
+  const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
 
   return (
@@ -57,7 +57,7 @@ export const TextField = forwardRef<React.ComponentRef<typeof TextInput>, TextFi
         placeholderTextColor={colors.text.tertiary}
         style={[
           styles.input,
-          typography.bodyLarge,
+          inputTypography('bodyLarge'),
           { color: disabled ? colors.text.disabled : colors.text.primary, fontFamily },
         ]}
         onFocus={e => {

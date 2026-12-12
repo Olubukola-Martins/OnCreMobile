@@ -8,7 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { fontFamily, useTheme } from '@/theme';
+import { fontFamily, inputTypography, useTheme } from '@/theme';
 import { Icon } from '@/components/Icon';
 
 export type SearchFieldProps = Omit<TextInputProps, 'style'> & {
@@ -21,7 +21,7 @@ export function SearchField({
   containerStyle,
   ...rest
 }: SearchFieldProps) {
-  const { colors, radius, typography } = useTheme();
+  const { colors, radius } = useTheme();
 
   return (
     <View
@@ -35,7 +35,7 @@ export function SearchField({
       <TextInput
         placeholder={placeholder}
         placeholderTextColor={colors.text.tertiary}
-        style={[styles.input, typography.bodyLarge, { color: colors.text.primary, fontFamily }]}
+        style={[styles.input, inputTypography('bodyLarge'), { color: colors.text.primary, fontFamily }]}
         {...rest}
       />
     </View>
