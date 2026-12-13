@@ -81,9 +81,10 @@ export function DetailList({ items, style }: DetailListProps) {
   const rows = items.filter(Boolean) as DetailItem[];
   return (
     <View style={style}>
-      {rows.map((item, i) => (
-        <DetailRow key={item.key ?? item.label} {...item} last={i === rows.length - 1} />
-      ))}
+      {rows.map((item, i) => {
+        const { key, ...rowProps } = item;
+        return <DetailRow key={key ?? item.label} {...rowProps} last={i === rows.length - 1} />;
+      })}
     </View>
   );
 }
