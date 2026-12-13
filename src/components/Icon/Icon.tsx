@@ -2,7 +2,9 @@ import React from 'react';
 import type { SvgProps } from 'react-native-svg';
 
 import { useTheme } from '@/theme';
-import { icons, type IconName } from './registry';
+import { icons, type SvgIconName } from './registry';
+
+export type IconName = SvgIconName;
 
 export type IconProps = Omit<SvgProps, 'color' | 'width' | 'height'> & {
   name: IconName;

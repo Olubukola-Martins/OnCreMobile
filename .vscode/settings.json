@@ -1,0 +1,8 @@
+{
+  // React Native ships some dependency sources as Flow-typed .js (e.g. codegen
+  // specs in @react-native-community/datetimepicker). The editor's built-in JS
+  // validator reads them as plain JS and reports false "type annotations can
+  // only be used in TypeScript files" errors. Metro/Babel and codegen handle
+  // Flow correctly, so turn off the built-in JS validation only.
+  "javascript.validate.enable": false
+}

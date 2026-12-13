@@ -5,7 +5,7 @@ import { useTheme } from '@/theme';
 import { Badge } from '@/components/Badge';
 import { Icon } from '@/components/Icon';
 import { Text } from '@/components/Text';
-import { nairaParts } from '@/lib/currency';
+import { BalanceAmount } from '@/components/BalanceAmount';
 import { ActionTiles, type HomeAction } from './ActionTiles';
 
 export type BalanceHeroProps = {
@@ -36,9 +36,6 @@ export function BalanceHero({
   actions,
 }: BalanceHeroProps) {
   const { colors } = useTheme();
-  const onInverse = colors.text.onBrand;
-
-  const parts = nairaParts(display === 'zero' ? 0 : kobo);
 
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -73,25 +70,7 @@ export function BalanceHero({
       </View>
 
       {display === 'none' ? null : (
-      <View style={styles.amountRow}>
-        <Text variant="amountLarge" color="onBrand">
-          {parts.symbol}
-        </Text>
-        {display === 'hidden' ? (
-          <Text variant="amountLarge" color="onBrand" style={styles.dots}>
-            {'• • • • • •'}
-          </Text>
-        ) : (
-          <>
-            <Text variant="amountLarge" color="onBrand">
-              {parts.main}
-            </Text>
-            <Text variant="amountMedium" color="onBrandMuted" style={styles.decimals}>
-              {parts.decimals}
-            </Text>
-          </>
-        )}
-      </View>
+        <BalanceAmount kobo={display === 'zero' ? 0 : kobo} hidden={display === 'hidden'} />
       )}
 
       <View style={styles.subtitle}>
@@ -134,16 +113,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-  },
-  amountRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-  },
-  dots: {
-    marginLeft: 6,
-  },
-  decimals: {
-    marginLeft: 2,
   },
   subtitle: {
     marginTop: -4,

@@ -6,9 +6,10 @@ import { useNavigation } from '@react-navigation/native';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 
 import { useTheme } from '@/theme';
-import type { RootTabParamList } from '@/navigation/RootNavigator';
+import type { RootTabParamList } from '@/navigation/types';
 import { InlineAlert } from '@/components/InlineAlert';
 import { useSessionStore } from '@/store/session';
+import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { DEFAULT_ACTIONS, type HomeAction } from './components/ActionTiles';
 import { ActionNeededList } from './components/ActionNeededList';
 import { BalanceHero } from './components/BalanceHero';
@@ -42,6 +43,7 @@ export function HomeScreen() {
   const toggleBalanceVisible = useSessionStore(s => s.toggleBalanceVisible);
 
   const { view, refetch, isRefetching } = useHome();
+  const pull = usePullToRefresh(refetch);
   const [switchOpen, setSwitchOpen] = useState(false);
   const navigation = useNavigation<BottomTabNavigationProp<RootTabParamList>>();
   const goToRecovery = () => navigation.navigate('Recovery');
@@ -130,7 +132,7 @@ export function HomeScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={colors.text.secondary} />
+          <RefreshControl {...pull.refreshControl} tintColor={colors.text.secondary} />
         }
       >
         {isStale ? (
@@ -189,9 +191,6 @@ const pendingGetStarted: GetStartedItem[] = [
 ];
 
 function DevFooter({ insetBottom }: { insetBottom: number }) {
-  if (!__DEV__) {
-    return null;
-  }
   return (
     <View style={{ paddingBottom: insetBottom }}>
       <DevScenarioBar />
