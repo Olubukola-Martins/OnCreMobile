@@ -6,9 +6,10 @@ import { useNavigation } from '@react-navigation/native';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 
 import { useTheme } from '@/theme';
-import type { RootTabParamList } from '@/navigation/types';
+import type { RootStackNavigation, RootTabParamList } from '@/navigation/types';
 import { InlineAlert } from '@/components/InlineAlert';
 import { useSessionStore } from '@/store/session';
+import { useUnreadNotificationCount } from '@/features/notifications';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { DEFAULT_ACTIONS, type HomeAction } from './components/ActionTiles';
 import { ActionNeededList } from './components/ActionNeededList';
@@ -46,7 +47,10 @@ export function HomeScreen() {
   const pull = usePullToRefresh(refetch);
   const [switchOpen, setSwitchOpen] = useState(false);
   const navigation = useNavigation<BottomTabNavigationProp<RootTabParamList>>();
+  const rootNavigation = useNavigation<RootStackNavigation>();
+  const unreadCount = useUnreadNotificationCount();
   const goToRecovery = () => navigation.navigate('Recovery');
+  const openNotifications = () => rootNavigation.navigate('Notifications');
 
   // --- Loading: full skeleton (design 4.3) -------------------------------
   if (view.kind === 'loading') {
@@ -67,7 +71,12 @@ export function HomeScreen() {
       <View style={[styles.flex, { backgroundColor: colors.bg.canvas }]}>
         <StatusBar barStyle="light-content" />
         <View style={[styles.hero, { backgroundColor: colors.bg.inverse, paddingTop: heroTop }]}>
-          <HomeHeader businessName={businessName} onPressBusiness={() => setSwitchOpen(true)} />
+          <HomeHeader
+            businessName={businessName}
+            onPressBusiness={() => setSwitchOpen(true)}
+            onPressNotifications={openNotifications}
+            hasNotifications={unreadCount > 0}
+          />
           <View style={{ marginTop: spacing.md }}>
             <BalanceHero
               display="none"
@@ -110,7 +119,12 @@ export function HomeScreen() {
 
       {/* Fixed balance hero — stays pinned while the content below scrolls. */}
       <View style={[styles.hero, { backgroundColor: colors.bg.inverse, paddingTop: heroTop }]}>
-        <HomeHeader businessName={businessName} onPressBusiness={() => setSwitchOpen(true)} />
+        <HomeHeader
+          businessName={businessName}
+          onPressBusiness={() => setSwitchOpen(true)}
+          onPressNotifications={openNotifications}
+          hasNotifications={unreadCount > 0}
+        />
         <View style={{ marginTop: spacing.md }}>
           <BalanceHero
             display={heroDisplay}

@@ -29,10 +29,12 @@ import Info from '@/assets/icons/info.svg';
 import Landmark from '@/assets/icons/landmark.svg';
 import LayoutGrid from '@/assets/icons/layout-grid.svg';
 import Loader from '@/assets/icons/loader.svg';
+import Lock from '@/assets/icons/lock.svg';
 import MessageSquare from '@/assets/icons/message-square.svg';
 import Plus from '@/assets/icons/plus.svg';
 import ScanFace from '@/assets/icons/scan-face.svg';
 import Search from '@/assets/icons/search.svg';
+import Settings from '@/assets/icons/settings.svg';
 import Share from '@/assets/icons/share.svg';
 import ShieldCheck from '@/assets/icons/shield-check.svg';
 import Smartphone from '@/assets/icons/smartphone.svg';
@@ -68,10 +70,12 @@ export const icons = {
   'landmark': Landmark,
   'layout-grid': LayoutGrid,
   'loader': Loader,
+  'lock': Lock,
   'message-square': MessageSquare,
   'plus': Plus,
   'scan-face': ScanFace,
   'search': Search,
+  'settings': Settings,
   'share': Share,
   'shield-check': ShieldCheck,
   'smartphone': Smartphone,

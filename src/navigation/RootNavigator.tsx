@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { HomeScreen } from '@/features/home';
 import { ComponentsScreen } from '@/features/components/ComponentsScreen';
+import { notificationScreens } from '@/features/notifications';
 import { WalletScreen, walletScreens } from '@/features/wallet';
 import { makePlaceholderScreen } from './PlaceholderScreen';
 import { TabBar } from './TabBar';
@@ -33,7 +34,7 @@ function Tabs() {
 
 /**
  * Root stack: tabs at the bottom, full-screen flows pushed on top so the tab
- * bar is hidden inside them (Activity, Send, Withdraw …).
+ * bar is hidden inside them (Activity, Send, Withdraw, Notifications …).
  */
 export function RootNavigator() {
   return (
@@ -41,6 +42,17 @@ export function RootNavigator() {
       <Stack.Screen name="Tabs" component={Tabs} />
       {(Object.keys(walletScreens) as (keyof typeof walletScreens)[]).map(name => {
         const def = walletScreens[name];
+        return (
+          <Stack.Screen
+            key={name}
+            name={name}
+            component={def.component}
+            options={{ gestureEnabled: def.gestureEnabled ?? true }}
+          />
+        );
+      })}
+      {(Object.keys(notificationScreens) as (keyof typeof notificationScreens)[]).map(name => {
+        const def = notificationScreens[name];
         return (
           <Stack.Screen
             key={name}
