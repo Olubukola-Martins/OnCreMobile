@@ -6,9 +6,11 @@ import { useNavigation } from '@react-navigation/native';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 
 import { useTheme } from '@/theme';
-import type { RootTabParamList } from '@/navigation/RootNavigator';
+import type { RootStackNavigation, RootTabParamList } from '@/navigation/types';
 import { InlineAlert } from '@/components/InlineAlert';
 import { useSessionStore } from '@/store/session';
+import { useUnreadNotificationCount } from '@/features/notifications';
+import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { DEFAULT_ACTIONS, type HomeAction } from './components/ActionTiles';
 import { ActionNeededList } from './components/ActionNeededList';
 import { BalanceHero } from './components/BalanceHero';
@@ -42,9 +44,13 @@ export function HomeScreen() {
   const toggleBalanceVisible = useSessionStore(s => s.toggleBalanceVisible);
 
   const { view, refetch, isRefetching } = useHome();
+  const pull = usePullToRefresh(refetch);
   const [switchOpen, setSwitchOpen] = useState(false);
   const navigation = useNavigation<BottomTabNavigationProp<RootTabParamList>>();
+  const rootNavigation = useNavigation<RootStackNavigation>();
+  const unreadCount = useUnreadNotificationCount();
   const goToRecovery = () => navigation.navigate('Recovery');
+  const openNotifications = () => rootNavigation.navigate('Notifications');
 
   // --- Loading: full skeleton (design 4.3) -------------------------------
   if (view.kind === 'loading') {
@@ -65,7 +71,12 @@ export function HomeScreen() {
       <View style={[styles.flex, { backgroundColor: colors.bg.canvas }]}>
         <StatusBar barStyle="light-content" />
         <View style={[styles.hero, { backgroundColor: colors.bg.inverse, paddingTop: heroTop }]}>
-          <HomeHeader businessName={businessName} onPressBusiness={() => setSwitchOpen(true)} />
+          <HomeHeader
+            businessName={businessName}
+            onPressBusiness={() => setSwitchOpen(true)}
+            onPressNotifications={openNotifications}
+            hasNotifications={unreadCount > 0}
+          />
           <View style={{ marginTop: spacing.md }}>
             <BalanceHero
               display="none"
@@ -108,7 +119,12 @@ export function HomeScreen() {
 
       {/* Fixed balance hero — stays pinned while the content below scrolls. */}
       <View style={[styles.hero, { backgroundColor: colors.bg.inverse, paddingTop: heroTop }]}>
-        <HomeHeader businessName={businessName} onPressBusiness={() => setSwitchOpen(true)} />
+        <HomeHeader
+          businessName={businessName}
+          onPressBusiness={() => setSwitchOpen(true)}
+          onPressNotifications={openNotifications}
+          hasNotifications={unreadCount > 0}
+        />
         <View style={{ marginTop: spacing.md }}>
           <BalanceHero
             display={heroDisplay}
@@ -130,7 +146,7 @@ export function HomeScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={colors.text.secondary} />
+          <RefreshControl {...pull.refreshControl} tintColor={colors.text.secondary} />
         }
       >
         {isStale ? (
@@ -189,9 +205,6 @@ const pendingGetStarted: GetStartedItem[] = [
 ];
 
 function DevFooter({ insetBottom }: { insetBottom: number }) {
-  if (!__DEV__) {
-    return null;
-  }
   return (
     <View style={{ paddingBottom: insetBottom }}>
       <DevScenarioBar />

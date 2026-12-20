@@ -31,7 +31,7 @@ for (const n of names) out += `import ${ident(n)} from '@/assets/icons/${n}.svg'
 out += '\nexport const icons = {\n';
 for (const n of names) out += `  '${n}': ${ident(n)},\n`;
 out += '} as const satisfies Record<string, React.FC<SvgProps>>;\n\n';
-out += 'export type IconName = keyof typeof icons;\n';
+out += 'export type SvgIconName = keyof typeof icons;\n';
 
 fs.writeFileSync(outFile, out);
 console.log(`Wrote ${names.length} icons to registry.ts`);

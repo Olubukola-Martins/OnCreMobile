@@ -5,6 +5,7 @@ import type { SvgProps } from 'react-native-svg';
 
 import AlertCircle from '@/assets/icons/alert-circle.svg';
 import AlertTriangle from '@/assets/icons/alert-triangle.svg';
+import ArrowDown from '@/assets/icons/arrow-down.svg';
 import ArrowLeft from '@/assets/icons/arrow-left.svg';
 import ArrowLeftRight from '@/assets/icons/arrow-left-right.svg';
 import ArrowUp from '@/assets/icons/arrow-up.svg';
@@ -14,6 +15,7 @@ import Check from '@/assets/icons/check.svg';
 import CheckCircle from '@/assets/icons/check-circle.svg';
 import ChevronDown from '@/assets/icons/chevron-down.svg';
 import ChevronRight from '@/assets/icons/chevron-right.svg';
+import Clock from '@/assets/icons/clock.svg';
 import Copy from '@/assets/icons/copy.svg';
 import Delete from '@/assets/icons/delete.svg';
 import Download from '@/assets/icons/download.svg';
@@ -27,10 +29,13 @@ import Info from '@/assets/icons/info.svg';
 import Landmark from '@/assets/icons/landmark.svg';
 import LayoutGrid from '@/assets/icons/layout-grid.svg';
 import Loader from '@/assets/icons/loader.svg';
+import Lock from '@/assets/icons/lock.svg';
 import MessageSquare from '@/assets/icons/message-square.svg';
 import Plus from '@/assets/icons/plus.svg';
 import ScanFace from '@/assets/icons/scan-face.svg';
 import Search from '@/assets/icons/search.svg';
+import Settings from '@/assets/icons/settings.svg';
+import Share from '@/assets/icons/share.svg';
 import ShieldCheck from '@/assets/icons/shield-check.svg';
 import Smartphone from '@/assets/icons/smartphone.svg';
 import Store from '@/assets/icons/store.svg';
@@ -41,6 +46,7 @@ import X from '@/assets/icons/x.svg';
 export const icons = {
   'alert-circle': AlertCircle,
   'alert-triangle': AlertTriangle,
+  'arrow-down': ArrowDown,
   'arrow-left': ArrowLeft,
   'arrow-left-right': ArrowLeftRight,
   'arrow-up': ArrowUp,
@@ -50,6 +56,7 @@ export const icons = {
   'check-circle': CheckCircle,
   'chevron-down': ChevronDown,
   'chevron-right': ChevronRight,
+  'clock': Clock,
   'copy': Copy,
   'delete': Delete,
   'download': Download,
@@ -63,10 +70,13 @@ export const icons = {
   'landmark': Landmark,
   'layout-grid': LayoutGrid,
   'loader': Loader,
+  'lock': Lock,
   'message-square': MessageSquare,
   'plus': Plus,
   'scan-face': ScanFace,
   'search': Search,
+  'settings': Settings,
+  'share': Share,
   'shield-check': ShieldCheck,
   'smartphone': Smartphone,
   'store': Store,
@@ -75,4 +85,4 @@ export const icons = {
   'x': X,
 } as const satisfies Record<string, React.FC<SvgProps>>;
 
-export type IconName = keyof typeof icons;
+export type SvgIconName = keyof typeof icons;

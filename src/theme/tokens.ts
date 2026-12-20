@@ -67,6 +67,16 @@ export const typography = {
 } as const satisfies Record<string, TextStyle>;
 export type TypographyVariant = keyof typeof typography;
 
+/**
+ * Type style for a TextInput. Drops `lineHeight`: on iOS it pushes the typed
+ * glyphs off the vertical centre (₦ and digits look askew), so inputs size by
+ * fontSize and let the field box handle height.
+ */
+export function inputTypography(variant: TypographyVariant): TextStyle {
+  const { fontSize, fontWeight } = typography[variant];
+  return { fontSize, fontWeight };
+}
+
 /** Shared control sizing called out on the board. */
 export const sizing = {
   buttonHeight: 56, // pill buttons, 56px for shop-floor tapping

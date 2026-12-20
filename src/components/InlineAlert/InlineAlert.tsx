@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useTheme } from '@/theme';
 import { Icon, type IconName } from '@/components/Icon';
@@ -10,6 +10,9 @@ export type AlertTone = 'info' | 'success' | 'warning' | 'error';
 export type InlineAlertProps = {
   message: string;
   tone?: AlertTone;
+  /** Makes the whole alert tappable (e.g. "Tap to see why"). */
+  onPress?: () => void;
+  accessibilityHint?: string;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -21,25 +24,35 @@ const toneIcon: Record<AlertTone, IconName> = {
 };
 
 /** Inline alert — the other place status colour is allowed to live. */
-export function InlineAlert({ message, tone = 'info', style }: InlineAlertProps) {
+export function InlineAlert({ message, tone = 'info', onPress, accessibilityHint, style }: InlineAlertProps) {
   const { colors, radius } = useTheme();
-  const roleColor =
-    tone === 'info' ? colors.status.info : colors.status[tone];
+  const roleColor = tone === 'info' ? colors.status.info : colors.status[tone];
 
-  return (
-    <View
-      style={[
-        styles.container,
-        { backgroundColor: roleColor.bg, borderRadius: radius.md },
-        style,
-      ]}
-    >
+  const content = (
+    <>
       <Icon name={toneIcon[tone]} size={20} color={roleColor.fg} style={styles.icon} />
       <Text variant="body" style={[styles.message, { color: roleColor.fg }]}>
         {message}
       </Text>
-    </View>
+    </>
   );
+
+  const boxStyle = [styles.container, { backgroundColor: roleColor.bg, borderRadius: radius.md }];
+
+  if (onPress) {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityHint={accessibilityHint}
+        onPress={onPress}
+        style={({ pressed }) => [boxStyle, { opacity: pressed ? 0.75 : 1 }, style]}
+      >
+        {content}
+      </Pressable>
+    );
+  }
+
+  return <View style={[boxStyle, style]}>{content}</View>;
 }
 
 const styles = StyleSheet.create({
