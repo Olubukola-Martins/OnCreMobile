@@ -2,6 +2,7 @@ import type { NavigatorScreenParams } from '@react-navigation/native';
 import type { NativeStackNavigationProp, NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import type { NotificationStackParamList } from '@/features/notifications/navigation';
+import type { SettingsStackParamList } from '@/features/settings/navigation';
 import type { WalletStackParamList } from '@/features/wallet/navigation';
 
 export type RootTabParamList = {
@@ -19,7 +20,8 @@ export type RootTabParamList = {
 export type RootStackParamList = {
   Tabs: NavigatorScreenParams<RootTabParamList> | undefined;
 } & WalletStackParamList &
-  NotificationStackParamList;
+  NotificationStackParamList &
+  SettingsStackParamList;
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<RootStackParamList, T>;
 export type RootStackNavigation = NativeStackNavigationProp<RootStackParamList>;

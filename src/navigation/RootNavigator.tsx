@@ -3,8 +3,8 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { HomeScreen } from '@/features/home';
-import { ComponentsScreen } from '@/features/components/ComponentsScreen';
 import { notificationScreens } from '@/features/notifications';
+import { MoreScreen, settingsScreens } from '@/features/settings';
 import { WalletScreen, walletScreens } from '@/features/wallet';
 import { makePlaceholderScreen } from './PlaceholderScreen';
 import { TabBar } from './TabBar';
@@ -17,8 +17,6 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const RecoveryScreen = makePlaceholderScreen('Recovery', 'loader');
 const CreditScreen = makePlaceholderScreen('Credit', 'store');
-// "More" hosts the living component gallery for now.
-const MoreScreen = ComponentsScreen;
 
 function Tabs() {
   return (
@@ -53,6 +51,17 @@ export function RootNavigator() {
       })}
       {(Object.keys(notificationScreens) as (keyof typeof notificationScreens)[]).map(name => {
         const def = notificationScreens[name];
+        return (
+          <Stack.Screen
+            key={name}
+            name={name}
+            component={def.component}
+            options={{ gestureEnabled: def.gestureEnabled ?? true }}
+          />
+        );
+      })}
+      {(Object.keys(settingsScreens) as (keyof typeof settingsScreens)[]).map(name => {
+        const def = settingsScreens[name];
         return (
           <Stack.Screen
             key={name}

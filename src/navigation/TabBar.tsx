@@ -28,7 +28,7 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
         {
           backgroundColor: colors.bg.surface,
           borderTopColor: colors.border.default,
-          paddingBottom: Math.max(insets.bottom, spacing.xs),
+          paddingBottom: Math.max(insets.bottom + spacing.xs, spacing.xs),
         },
       ]}
     >
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
   bar: {
     flexDirection: 'row',
     borderTopWidth: StyleSheet.hairlineWidth,
-    paddingTop: 8,
+    paddingTop: 14,
   },
   tab: {
     flex: 1,
