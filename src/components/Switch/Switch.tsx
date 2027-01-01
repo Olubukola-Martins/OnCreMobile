@@ -10,9 +10,9 @@ export type SwitchProps = {
   accessibilityLabel?: string;
 };
 
-const TRACK_W = 52;
-const TRACK_H = 32;
-const PAD = 3;
+const TRACK_W = 50;
+const TRACK_H = 31;
+const PAD = 2;
 const THUMB = TRACK_H - PAD * 2;
 
 /** Toggle. Navy for the on state, so blue stays on the primary button. */

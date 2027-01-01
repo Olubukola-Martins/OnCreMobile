@@ -28,6 +28,7 @@ export type ScreenLayoutProps = {
   background?: 'surface' | 'canvas';
   refreshControl?: ReactElement<RefreshControlProps>;
   contentStyle?: StyleProp<ViewStyle>;
+  footerStyle?: StyleProp<ViewStyle>;
   children: ReactNode;
 };
 
@@ -44,6 +45,7 @@ export function ScreenLayout({
   background = 'surface',
   refreshControl,
   contentStyle,
+  footerStyle,
   children,
 }: ScreenLayoutProps) {
   const { colors, spacing, isDark } = useTheme();
@@ -78,6 +80,7 @@ export function ScreenLayout({
               styles.footer,
               padded,
               { paddingBottom: Math.max(insets.bottom, spacing.md), gap: spacing.xs },
+              footerStyle,
             ]}
           >
             {footer}

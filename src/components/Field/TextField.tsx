@@ -78,5 +78,6 @@ const styles = StyleSheet.create({
   input: {
     padding: 0,
     margin: 0,
+    height: 24,
   },
 });
