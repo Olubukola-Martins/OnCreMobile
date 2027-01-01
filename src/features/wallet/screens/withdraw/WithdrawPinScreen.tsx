@@ -2,8 +2,9 @@ import React from 'react';
 
 import { formatNairaShort } from '@/lib/currency';
 import type { RootStackScreenProps } from '@/navigation/types';
-import { PinEntry } from '../../components/PinEntry';
-import { WITHDRAW_SMS_THRESHOLD_KOBO } from '../../constants';
+import { PinEntry } from '@/components';
+import { verifyPin } from '../../api';
+import { PIN_LENGTH, WITHDRAW_SMS_THRESHOLD_KOBO } from '../../constants';
 import { usePayoutAccount } from '../../hooks';
 
 /** Withdraw: PIN (5.34). At/above the SMS amount → code (5.35), else straight to result. */
@@ -15,6 +16,8 @@ export function WithdrawPinScreen({ navigation, route }: RootStackScreenProps<'W
   return (
     <PinEntry
       subtitle={`You're withdrawing ${formatNairaShort(amountKobo)} to ${to}.`}
+      length={PIN_LENGTH}
+      verify={verifyPin}
       onBack={navigation.goBack}
       onVerified={() =>
         amountKobo >= WITHDRAW_SMS_THRESHOLD_KOBO

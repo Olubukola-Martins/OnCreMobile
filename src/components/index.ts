@@ -26,6 +26,7 @@ export * from './ListRow';
 export * from './NameChip';
 export * from './OptionList';
 export * from './Otp';
+export * from './PinEntry';
 export * from './ProgressBar';
 export * from './Radio';
 export * from './ResultView';

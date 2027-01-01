@@ -80,6 +80,7 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    rowGap: 4,
   },
   key: {
     width: '33.333%',

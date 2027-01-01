@@ -41,9 +41,9 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   dot: {
-    width: 14,
-    height: 14,
-    borderRadius: 7,
+    width: 16,
+    height: 16,
+    borderRadius: 8,
     borderWidth: 1.75,
   },
 });

@@ -12,6 +12,7 @@ export type FieldShellProps = {
   error?: string;
   focused?: boolean;
   disabled?: boolean;
+  filled?: boolean;
   /** Content inside the box (TextInput, value text, picker trigger …). */
   children: ReactNode;
   leading?: ReactNode;
@@ -29,12 +30,13 @@ export function FieldShell({
   error,
   focused = false,
   disabled = false,
+  filled = false,
   children,
   leading,
   trailing,
   style,
 }: FieldShellProps) {
-  const { colors, radius, sizing } = useTheme();
+  const { colors, radius } = useTheme();
   const hasError = !!error;
 
   const borderColor = hasError
@@ -43,7 +45,7 @@ export function FieldShell({
       ? colors.border.focus
       : colors.border.default;
 
-  const labelColor = hasError ? 'secondary' : focused ? 'brand' : 'secondary';
+  const labelColor = focused ? 'brand' : 'tertiary';
 
   return (
     <View style={style}>
@@ -51,18 +53,26 @@ export function FieldShell({
         style={[
           styles.box,
           {
-            minHeight: sizing.inputHeight,
+            minHeight: 60,
             borderRadius: radius.md,
             borderColor,
-            borderWidth: focused || hasError ? 1.75 : 1,
-            backgroundColor: disabled ? colors.bg.secondary : colors.bg.surface,
+            borderWidth: filled ? 0 : focused || hasError ? 1.75 : 1,
+            backgroundColor: disabled || filled ? colors.bg.secondary : colors.bg.surface,
           },
+          hasError
+            ? {
+                shadowColor: colors.status.error.fg,
+                shadowOpacity: 0.22,
+                shadowRadius: 4,
+                shadowOffset: { width: 0, height: 0 },
+              }
+            : null,
         ]}
       >
         {leading ? <View style={styles.leading}>{leading}</View> : null}
         <View style={styles.content}>
           {label ? (
-            <Text variant="labelSmall" color={labelColor}>
+            <Text variant="caption" color={labelColor}>
               {label}
             </Text>
           ) : null}
@@ -73,8 +83,8 @@ export function FieldShell({
 
       {hasError ? (
         <View style={styles.helperRow}>
-          <Icon name="alert-circle" size={14} color={colors.status.error.fg} />
-          <Text variant="caption" style={{ color: colors.status.error.fg }}>
+          <Icon name="alert-circle" size={18} color={colors.status.error.fg} />
+          <Text variant="caption" style={[styles.errorText, { color: colors.status.error.fg }]}>
             {error}
           </Text>
         </View>
@@ -91,13 +101,14 @@ const styles = StyleSheet.create({
   box: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 8,
     gap: 10,
   },
   content: {
     flex: 1,
     justifyContent: 'center',
+    gap: 2,
   },
   leading: {
     justifyContent: 'center',
@@ -109,9 +120,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    marginTop: 6,
+    marginTop: 5,
+  },
+  errorText: {
+    flex: 1,
   },
   helper: {
-    marginTop: 6,
+    marginTop: 5,
   },
 });

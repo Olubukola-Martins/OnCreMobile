@@ -11,6 +11,7 @@ export type IconCircleProps = {
   /** Circle diameter. Icon scales to ~half unless `iconSize` is set. */
   size?: number;
   iconSize?: number;
+  iconColor?: string;
   tone?: IconCircleTone;
   /** Custom content instead of an icon (e.g. a spinner). */
   children?: ReactNode;
@@ -21,7 +22,7 @@ export type IconCircleProps = {
  * Round icon badge: activity rows (32), detail headers (40), result and empty
  * states (56). Status colour comes from the semantic status roles.
  */
-export function IconCircle({ name, size = 40, iconSize, tone = 'neutral', children, style }: IconCircleProps) {
+export function IconCircle({ name, size = 40, iconSize, iconColor, tone = 'neutral', children, style }: IconCircleProps) {
   const { colors } = useTheme();
 
   const palette: Record<IconCircleTone, { bg: string; fg: string }> = {
@@ -35,7 +36,7 @@ export function IconCircle({ name, size = 40, iconSize, tone = 'neutral', childr
 
   return (
     <View style={[styles.circle, { width: size, height: size, borderRadius: size / 2, backgroundColor: bg }, style]}>
-      {children ?? (name ? <Icon name={name} size={iconSize ?? Math.round(size * 0.5)} color={fg} /> : null)}
+      {children ?? (name ? <Icon name={name} size={iconSize ?? Math.round(size * 0.5)} color={iconColor ?? fg} /> : null)}
     </View>
   );
 }

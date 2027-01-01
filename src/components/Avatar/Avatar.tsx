@@ -8,6 +8,7 @@ export type AvatarProps = {
   /** Full name — initials are derived from the first two words. */
   name: string;
   size?: number;
+  fontSize?: number;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -23,11 +24,11 @@ export function initialsFromName(name: string): string {
 }
 
 /** Circular avatar using initials from the verified name. */
-export function Avatar({ name, size = 40, style }: AvatarProps) {
+export function Avatar({ name, size = 40, fontSize: fontSizeProp, style }: AvatarProps) {
   const { colors } = useTheme();
   const initials = initialsFromName(name);
   // Scale text roughly with the circle; cap at amountMedium for big avatars.
-  const fontSize = Math.round(size * 0.4);
+  const fontSize = fontSizeProp ?? Math.round(size * 0.4);
 
   return (
     <View

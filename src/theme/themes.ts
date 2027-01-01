@@ -83,12 +83,12 @@ export const lightTheme: Theme = {
     text: {
       primary: brand.navy,
       secondary: neutral[600],
-      tertiary: neutral[400],
+      tertiary: neutral[500],
       brand: brand.blue,
       onBrand: base.white,
       onBrandMuted: brand.lightBlue,
       onBrandDisabled: 'rgba(255,255,255,0.45)',
-      disabled: neutral[400],
+      disabled: neutral[500],
     },
     brand: {
       primary: brand.blue,
@@ -145,7 +145,7 @@ export const darkTheme: Theme = {
     text: {
       primary: base.white,
       secondary: neutral[300],
-      tertiary: neutral[400],
+      tertiary: neutral[500],
       brand: brand.lightBlue,
       onBrand: base.white,
       onBrandMuted: brand.lightBlue,

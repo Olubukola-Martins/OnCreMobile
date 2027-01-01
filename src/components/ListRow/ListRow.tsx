@@ -7,13 +7,15 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { useTheme } from '@/theme';
+import { useTheme, type TypographyVariant } from '@/theme';
 import { Icon, type IconName } from '@/components/Icon';
 import { Text } from '@/components/Text';
 
 export type ListRowProps = {
   title: string;
+  titleVariant?: TypographyVariant;
   description?: string;
+  descriptionVariant?: TypographyVariant;
   /** Override the description colour (e.g. a status hint). */
   descriptionColor?: string;
   /** Convenience leading: an icon inside a subtle rounded tile. */
@@ -21,9 +23,15 @@ export type ListRowProps = {
   /** Full control of the leading slot (e.g. an <Avatar>). Wins over leadingIcon. */
   leading?: ReactNode;
   /** Right-aligned primary + secondary text (e.g. amount + due date). */
-  trailingText?: { primary: string; secondary?: string };
+  trailingText?: {
+    primary: string;
+    secondary?: string;
+    primaryVariant?: TypographyVariant;
+    primaryColor?: 'primary' | 'secondary' | 'tertiary' | 'brand';
+  };
   /** Full control of the trailing slot (toggle, custom node). Wins over chevron. */
   trailing?: ReactNode;
+  trailingGap?: number;
   /** Show the > affordance (ignored if `trailing` is provided). */
   showChevron?: boolean;
   onPress?: () => void;
@@ -52,12 +60,15 @@ export function IconTile({ name, size = 40 }: { name: IconName; size?: number })
 
 export function ListRow({
   title,
+  titleVariant = 'bodyStrong',
   description,
+  descriptionVariant = 'body',
   descriptionColor,
   leadingIcon,
   leading,
   trailingText,
   trailing,
+  trailingGap = 8,
   showChevron = false,
   onPress,
   style,
@@ -68,10 +79,13 @@ export function ListRow({
     leading ?? (leadingIcon ? <IconTile name={leadingIcon} /> : null);
 
   const trailingNode = trailing ?? (
-    <View style={styles.trailing}>
+    <View style={[styles.trailing, { gap: trailingGap }]}>
       {trailingText ? (
         <View style={styles.trailingText}>
-          <Text variant="bodyStrong" color="primary">
+          <Text
+            variant={trailingText.primaryVariant ?? 'bodyStrong'}
+            color={trailingText.primaryColor ?? 'primary'}
+          >
             {trailingText.primary}
           </Text>
           {trailingText.secondary ? (
@@ -82,7 +96,7 @@ export function ListRow({
         </View>
       ) : null}
       {showChevron ? (
-        <Icon name="chevron-right" size={20} color={colors.text.tertiary} />
+        <Icon name="chevron-right" size={20} color={colors.text.secondary} />
       ) : null}
     </View>
   );
@@ -97,12 +111,12 @@ export function ListRow({
     >
       {leadingNode ? <View style={styles.leading}>{leadingNode}</View> : null}
       <View style={styles.body}>
-        <Text variant="bodyStrong" color="primary" numberOfLines={1}>
+        <Text variant={titleVariant} color="primary" numberOfLines={1}>
           {title}
         </Text>
         {description ? (
           <Text
-            variant="body"
+            variant={descriptionVariant}
             color="secondary"
             numberOfLines={1}
             style={descriptionColor ? { color: descriptionColor } : undefined}
